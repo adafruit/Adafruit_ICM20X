@@ -3,7 +3,17 @@ name: Arduino Library CI
 on: [pull_request, push, repository_dispatch]
 
 jobs:
+  clang-format:
+    runs-on: ubuntu-24.04
+    steps:
+    - uses: actions/checkout@v4
+    - name: Run clang-format
+      run: |
+        clang-format --version
+        find . -type f \( -name "*.cpp" -o -name "*.c" -o -name "*.h" -o -name "*.ino" \) | xargs clang-format --dry-run --Werror --style=file
+
   build:
+    needs: clang-format
     runs-on: ubuntu-latest
     
     steps:

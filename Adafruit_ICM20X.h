@@ -19,17 +19,18 @@
 #ifndef _ADAFRUIT_ICM20X_H
 #define _ADAFRUIT_ICM20X_H
 
-#include "Arduino.h"
 #include <Adafruit_BusIO_Register.h>
 #include <Adafruit_I2CDevice.h>
 #include <Adafruit_Sensor.h>
 #include <Wire.h>
 
+#include "Arduino.h"
+
 // Misc configuration macros
-#define I2C_MASTER_RESETS_BEFORE_FAIL                                          \
+#define I2C_MASTER_RESETS_BEFORE_FAIL \
   5 ///< The number of times to try resetting a stuck I2C master before giving
     ///< up
-#define NUM_FINISHED_CHECKS                                                    \
+#define NUM_FINISHED_CHECKS \
   100 ///< How many times to poll I2C_SLV4_DONE before giving up and resetting
 
 // Bank 0
@@ -39,7 +40,7 @@
 #define ICM20X_B0_REG_INT_PIN_CFG 0xF ///< Interrupt config register
 #define ICM20X_B0_REG_INT_ENABLE 0x10 ///< Interrupt enable register 0
 #define ICM20X_B0_REG_INT_ENABLE_1 0x11 ///< Interrupt enable register 1
-#define ICM20X_B0_I2C_MST_STATUS                                               \
+#define ICM20X_B0_I2C_MST_STATUS \
   0x17 ///< Records if I2C master bus data is finished
 #define ICM20X_B0_REG_BANK_SEL 0x7F ///< register bank selection register
 #define ICM20X_B0_PWR_MGMT_1 0x06   ///< primary power management register
@@ -57,16 +58,16 @@
 #define ICM20X_B3_I2C_MST_ODR_CONFIG 0x0 ///< Sets ODR for I2C master bus
 #define ICM20X_B3_I2C_MST_CTRL 0x1       ///< I2C master bus config
 #define ICM20X_B3_I2C_MST_DELAY_CTRL 0x2 ///< I2C master bus config
-#define ICM20X_B3_I2C_SLV0_ADDR                                                \
+#define ICM20X_B3_I2C_SLV0_ADDR \
   0x3 ///< Sets I2C address for I2C master bus slave 0
-#define ICM20X_B3_I2C_SLV0_REG                                                 \
+#define ICM20X_B3_I2C_SLV0_REG \
   0x4 ///< Sets register address for I2C master bus slave 0
 #define ICM20X_B3_I2C_SLV0_CTRL 0x5 ///< Controls for I2C master bus slave 0
 #define ICM20X_B3_I2C_SLV0_DO 0x6   ///< Sets I2C master bus slave 0 data out
 
-#define ICM20X_B3_I2C_SLV4_ADDR                                                \
+#define ICM20X_B3_I2C_SLV4_ADDR \
   0x13 ///< Sets I2C address for I2C master bus slave 4
-#define ICM20X_B3_I2C_SLV4_REG                                                 \
+#define ICM20X_B3_I2C_SLV4_REG \
   0x14 ///< Sets register address for I2C master bus slave 4
 #define ICM20X_B3_I2C_SLV4_CTRL 0x15 ///< Controls for I2C master bus slave 4
 #define ICM20X_B3_I2C_SLV4_DO 0x16   ///< Sets I2C master bus slave 4 data out
@@ -103,62 +104,68 @@ class Adafruit_ICM20X;
 
 /** Adafruit Unified Sensor interface for accelerometer component of ICM20X */
 class Adafruit_ICM20X_Accelerometer : public Adafruit_Sensor {
-public:
+ public:
   /** @brief Create an Adafruit_Sensor compatible object for the accelerometer
      sensor
       @param parent A pointer to the ICM20X class */
-  Adafruit_ICM20X_Accelerometer(Adafruit_ICM20X *parent) {
+  Adafruit_ICM20X_Accelerometer(Adafruit_ICM20X* parent) {
     _theICM20X = parent;
   }
-  bool getEvent(sensors_event_t *);
-  void getSensor(sensor_t *);
+  bool getEvent(sensors_event_t*);
+  void getSensor(sensor_t*);
 
-private:
+ private:
   int _sensorID = 0x20A;
-  Adafruit_ICM20X *_theICM20X = NULL;
+  Adafruit_ICM20X* _theICM20X = NULL;
 };
 
 /** Adafruit Unified Sensor interface for gyro component of ICM20X */
 class Adafruit_ICM20X_Gyro : public Adafruit_Sensor {
-public:
+ public:
   /** @brief Create an Adafruit_Sensor compatible object for the gyro sensor
       @param parent A pointer to the ICM20X class */
-  Adafruit_ICM20X_Gyro(Adafruit_ICM20X *parent) { _theICM20X = parent; }
-  bool getEvent(sensors_event_t *);
-  void getSensor(sensor_t *);
+  Adafruit_ICM20X_Gyro(Adafruit_ICM20X* parent) {
+    _theICM20X = parent;
+  }
+  bool getEvent(sensors_event_t*);
+  void getSensor(sensor_t*);
 
-private:
+ private:
   int _sensorID = 0x20B;
-  Adafruit_ICM20X *_theICM20X = NULL;
+  Adafruit_ICM20X* _theICM20X = NULL;
 };
 
 /** Adafruit Unified Sensor interface for magnetometer component of ICM20X */
 class Adafruit_ICM20X_Magnetometer : public Adafruit_Sensor {
-public:
+ public:
   /** @brief Create an Adafruit_Sensor compatible object for the magnetometer
      sensor
       @param parent A pointer to the ICM20X class */
-  Adafruit_ICM20X_Magnetometer(Adafruit_ICM20X *parent) { _theICM20X = parent; }
-  bool getEvent(sensors_event_t *);
-  void getSensor(sensor_t *);
+  Adafruit_ICM20X_Magnetometer(Adafruit_ICM20X* parent) {
+    _theICM20X = parent;
+  }
+  bool getEvent(sensors_event_t*);
+  void getSensor(sensor_t*);
 
-private:
+ private:
   int _sensorID = 0x20C;
-  Adafruit_ICM20X *_theICM20X = NULL;
+  Adafruit_ICM20X* _theICM20X = NULL;
 };
 
 /** Adafruit Unified Sensor interface for temperature component of ICM20X */
 class Adafruit_ICM20X_Temp : public Adafruit_Sensor {
-public:
+ public:
   /** @brief Create an Adafruit_Sensor compatible object for the temp sensor
       @param parent A pointer to the ICM20X class */
-  Adafruit_ICM20X_Temp(Adafruit_ICM20X *parent) { _theICM20X = parent; }
-  bool getEvent(sensors_event_t *);
-  void getSensor(sensor_t *);
+  Adafruit_ICM20X_Temp(Adafruit_ICM20X* parent) {
+    _theICM20X = parent;
+  }
+  bool getEvent(sensors_event_t*);
+  void getSensor(sensor_t*);
 
-private:
+ private:
   int _sensorID = 0x20D;
-  Adafruit_ICM20X *_theICM20X = NULL;
+  Adafruit_ICM20X* _theICM20X = NULL;
 };
 
 /*!
@@ -166,11 +173,11 @@ private:
  *            the ST ICM20X 6-DoF Accelerometer and Gyro
  */
 class Adafruit_ICM20X {
-public:
+ public:
   Adafruit_ICM20X();
   ~Adafruit_ICM20X();
 
-  bool begin_SPI(uint8_t cs_pin, SPIClass *theSPI = &SPI,
+  bool begin_SPI(uint8_t cs_pin, SPIClass* theSPI = &SPI,
                  int32_t sensor_id = 0);
   bool begin_SPI(int8_t cs_pin, int8_t sck_pin, int8_t miso_pin,
                  int8_t mosi_pin, int32_t sensor_id = 0);
@@ -190,13 +197,13 @@ public:
   void setInt1ActiveLow(bool active_low);
   void setInt2ActiveLow(bool active_low);
 
-  Adafruit_Sensor *getAccelerometerSensor(void);
-  Adafruit_Sensor *getGyroSensor(void);
-  Adafruit_Sensor *getMagnetometerSensor(void);
-  Adafruit_Sensor *getTemperatureSensor(void);
+  Adafruit_Sensor* getAccelerometerSensor(void);
+  Adafruit_Sensor* getGyroSensor(void);
+  Adafruit_Sensor* getMagnetometerSensor(void);
+  Adafruit_Sensor* getTemperatureSensor(void);
 
-  bool getEvent(sensors_event_t *accel, sensors_event_t *gyro,
-                sensors_event_t *temp, sensors_event_t *mag = NULL);
+  bool getEvent(sensors_event_t* accel, sensors_event_t* gyro,
+                sensors_event_t* temp, sensors_event_t* mag = NULL);
 
   uint8_t readExternalRegister(uint8_t slv_addr, uint8_t reg_addr);
   bool writeExternalRegister(uint8_t slv_addr, uint8_t reg_addr, uint8_t value);
@@ -205,7 +212,7 @@ public:
   void resetI2CMaster(void);
   void setI2CBypass(bool bypass_i2c);
 
-protected:
+ protected:
   float temperature, ///< Last reading's temperature (C)
       accX,          ///< Last reading's accelerometer X axis m/s^2
       accY,          ///< Last reading's accelerometer Y axis m/s^2
@@ -217,15 +224,15 @@ protected:
       magY,          ///< Last reading's mag Y axis in rad/s
       magZ;          ///< Last reading's mag Z axis in rad/s
 
-  Adafruit_I2CDevice *i2c_dev = NULL; ///< Pointer to I2C bus interface
-  Adafruit_SPIDevice *spi_dev = NULL; ///< Pointer to SPI bus interface
+  Adafruit_I2CDevice* i2c_dev = NULL; ///< Pointer to I2C bus interface
+  Adafruit_SPIDevice* spi_dev = NULL; ///< Pointer to SPI bus interface
 
-  Adafruit_ICM20X_Accelerometer *accel_sensor =
+  Adafruit_ICM20X_Accelerometer* accel_sensor =
       NULL;                                 ///< Accelerometer data object
-  Adafruit_ICM20X_Gyro *gyro_sensor = NULL; ///< Gyro data object
-  Adafruit_ICM20X_Magnetometer *mag_sensor =
+  Adafruit_ICM20X_Gyro* gyro_sensor = NULL; ///< Gyro data object
+  Adafruit_ICM20X_Magnetometer* mag_sensor =
       NULL;                                 ///< Magnetometer sensor data object
-  Adafruit_ICM20X_Temp *temp_sensor = NULL; ///< Temp sensor data object
+  Adafruit_ICM20X_Temp* temp_sensor = NULL; ///< Temp sensor data object
   uint16_t _sensorid_accel,                 ///< ID number for accelerometer
       _sensorid_gyro,                       ///< ID number for gyro
       _sensorid_mag,                        ///< ID number for mag
@@ -233,7 +240,7 @@ protected:
 
   void _read(void);
   virtual void scaleValues(void);
-  virtual bool begin_I2C(uint8_t i2c_add, TwoWire *wire, int32_t sensor_id);
+  virtual bool begin_I2C(uint8_t i2c_add, TwoWire* wire, int32_t sensor_id);
   // virtual bool _init(int32_t sensor_id);
   bool _init(int32_t sensor_id);
   int16_t rawAccX, ///< temp variables
@@ -258,7 +265,7 @@ protected:
   uint8_t readGyroRange(void);
   void writeGyroRange(uint8_t new_gyro_range);
 
-private:
+ private:
   friend class Adafruit_ICM20X_Accelerometer; ///< Gives access to private
                                               ///< members to Accelerometer
                                               ///< data object
@@ -271,10 +278,10 @@ private:
   friend class Adafruit_ICM20X_Temp; ///< Gives access to private members to
                                      ///< Temp data object
 
-  void fillAccelEvent(sensors_event_t *accel, uint32_t timestamp);
-  void fillGyroEvent(sensors_event_t *gyro, uint32_t timestamp);
-  void fillTempEvent(sensors_event_t *temp, uint32_t timestamp);
-  void fillMagEvent(sensors_event_t *mag, uint32_t timestamp);
+  void fillAccelEvent(sensors_event_t* accel, uint32_t timestamp);
+  void fillGyroEvent(sensors_event_t* gyro, uint32_t timestamp);
+  void fillTempEvent(sensors_event_t* temp, uint32_t timestamp);
+  void fillMagEvent(sensors_event_t* mag, uint32_t timestamp);
   uint8_t auxillaryRegisterTransaction(bool read, uint8_t slv_addr,
                                        uint8_t reg_addr, uint8_t value = -1);
 };

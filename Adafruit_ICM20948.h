@@ -74,11 +74,11 @@ typedef enum {
  *            the ST ICM2948 9-DoF Accelerometer, gyro, and magnetometer
  */
 class Adafruit_ICM20948 : public Adafruit_ICM20X {
-public:
+ public:
   Adafruit_ICM20948();
-  ~Adafruit_ICM20948(){};
+  ~Adafruit_ICM20948() {};
   bool begin_I2C(uint8_t i2c_addr = ICM20948_I2CADDR_DEFAULT,
-                 TwoWire *wire = &Wire, int32_t sensor_id = 0);
+                 TwoWire* wire = &Wire, int32_t sensor_id = 0);
 
   icm20948_accel_range_t getAccelRange(void);
   void setAccelRange(icm20948_accel_range_t new_accel_range);
@@ -89,7 +89,7 @@ public:
   ak09916_data_rate_t getMagDataRate(void);
   bool setMagDataRate(ak09916_data_rate_t rate);
 
-private:
+ private:
   uint8_t readMagRegister(uint8_t reg_addr);
   bool writeMagRegister(uint8_t reg_addr, uint8_t value);
 

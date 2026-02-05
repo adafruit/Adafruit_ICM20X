@@ -1,10 +1,11 @@
 /*!   @file Adafruit_ICM20948.cpp
  */
-#include "Arduino.h"
+#include "Adafruit_ICM20948.h"
+
 #include <Wire.h>
 
-#include "Adafruit_ICM20948.h"
 #include "Adafruit_ICM20X.h"
+#include "Arduino.h"
 
 /*!
  *    @brief  Instantiates a new ICM20948 class!
@@ -23,9 +24,8 @@ Adafruit_ICM20948::Adafruit_ICM20948(void) {}
  * gyro get +1 and the temperature sensor +2.
  *    @return True if initialization was successful, otherwise false.
  */
-bool Adafruit_ICM20948::begin_I2C(uint8_t i2c_address, TwoWire *wire,
+bool Adafruit_ICM20948::begin_I2C(uint8_t i2c_address, TwoWire* wire,
                                   int32_t sensor_id) {
-
   if (i2c_dev) {
     delete i2c_dev; // remove old interface
   }
@@ -128,7 +128,6 @@ bool Adafruit_ICM20948::writeMagRegister(uint8_t mag_reg_addr, uint8_t value) {
 }
 
 void Adafruit_ICM20948::scaleValues(void) {
-
   icm20948_gyro_range_t gyro_range = (icm20948_gyro_range_t)current_gyro_range;
   icm20948_accel_range_t accel_range =
       (icm20948_accel_range_t)current_accel_range;
@@ -215,7 +214,6 @@ void Adafruit_ICM20948::setGyroRange(icm20948_gyro_range_t new_gyro_range) {
  * @return ak09916_data_rate_t the current rate
  */
 ak09916_data_rate_t Adafruit_ICM20948::getMagDataRate(void) {
-
   uint8_t raw_mag_rate = readMagRegister(AK09916_CNTL2);
   return (ak09916_data_rate_t)(raw_mag_rate);
 }

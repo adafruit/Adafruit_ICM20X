@@ -20,7 +20,8 @@ of the graphed measurements change as the sensor switches data rates */
   AK09916_MAG_DATARATE_50_HZ // updates at 50Hz
   AK09916_MAG_DATARATE_100_HZ // updates at 100Hz
   AK09916_MAG_DATARATE_SHUTDOWN // Stops measurement updates!
-  AK09916_MAG_DATARATE_SINGLE // Takes a single measurement then switches to AK09916_MAG_DATARATE_SHUTDOWN
+  AK09916_MAG_DATARATE_SINGLE // Takes a single measurement then switches to
+  AK09916_MAG_DATARATE_SHUTDOWN
 */
 #define MAG_DATARATE_A AK09916_MAG_DATARATE_10_HZ
 #define MAG_DATARATE_B AK09916_MAG_DATARATE_100_HZ
@@ -28,7 +29,7 @@ of the graphed measurements change as the sensor switches data rates */
 #define MEASUREMENTS_PER_RATE 500
 
 Adafruit_ICM20948 icm;
-Adafruit_Sensor *icm_mag;
+Adafruit_Sensor* icm_mag;
 
 #define ICM_CS 10
 // For software-SPI mode we need SCK/MOSI/MISO pins
@@ -58,22 +59,23 @@ void loop() {
 
   printNum(MEASUREMENTS_PER_RATE);
   icm.setMagDataRate(MAG_DATARATE_B);
-
 }
 
-void printNum(uint16_t num_prints){
-    /* Get a new normalized sensor event */
-    sensors_event_t mag;
-  for (uint16_t i=0; i<num_prints; i++){
+void printNum(uint16_t num_prints) {
+  /* Get a new normalized sensor event */
+  sensors_event_t mag;
+  for (uint16_t i = 0; i < num_prints; i++) {
     /* fill the event with the most recent data */
     icm_mag->getEvent(&mag);
 
     Serial.print(mag.magnetic.x);
-    Serial.print(","); Serial.print(mag.magnetic.y);
-    Serial.print(","); Serial.print(mag.magnetic.z);
+    Serial.print(",");
+    Serial.print(mag.magnetic.y);
+    Serial.print(",");
+    Serial.print(mag.magnetic.z);
 
     Serial.println();
 
-    delayMicroseconds((float)10/1000);
+    delayMicroseconds((float)10 / 1000);
   }
 }

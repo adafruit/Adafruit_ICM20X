@@ -43,11 +43,11 @@ typedef enum {
  *            the ST ICM20649 6-DoF Accelerometer and Gyro
  */
 class Adafruit_ICM20649 : public Adafruit_ICM20X {
-public:
+ public:
   Adafruit_ICM20649();
-  virtual ~Adafruit_ICM20649(){};
+  virtual ~Adafruit_ICM20649() {};
   bool begin_I2C(uint8_t i2c_addr = ICM20649_I2CADDR_DEFAULT,
-                 TwoWire *wire = &Wire, int32_t sensor_id = 0);
+                 TwoWire* wire = &Wire, int32_t sensor_id = 0);
 
   icm20649_accel_range_t getAccelRange(void);
   void setAccelRange(icm20649_accel_range_t new_accel_range);
@@ -55,7 +55,7 @@ public:
   icm20649_gyro_range_t getGyroRange(void);
   void setGyroRange(icm20649_gyro_range_t new_gyro_range);
 
-private:
+ private:
   void scaleValues(void);
 };
 

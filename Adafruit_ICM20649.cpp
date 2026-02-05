@@ -1,10 +1,11 @@
 /*!   @file Adafruit_ICM20649.cpp
  */
-#include "Arduino.h"
+#include "Adafruit_ICM20649.h"
+
 #include <Wire.h>
 
-#include "Adafruit_ICM20649.h"
 #include "Adafruit_ICM20X.h"
+#include "Arduino.h"
 
 /*!
  *    @brief  Instantiates a new ICM20649 class!
@@ -23,9 +24,8 @@ Adafruit_ICM20649::Adafruit_ICM20649(void) {}
  * gyro get +1 and the temperature sensor +2.
  *    @return True if initialization was successful, otherwise false.
  */
-bool Adafruit_ICM20649::begin_I2C(uint8_t i2c_address, TwoWire *wire,
+bool Adafruit_ICM20649::begin_I2C(uint8_t i2c_address, TwoWire* wire,
                                   int32_t sensor_id) {
-
   if (i2c_dev) {
     delete i2c_dev; // remove old interface
   }
@@ -41,7 +41,6 @@ bool Adafruit_ICM20649::begin_I2C(uint8_t i2c_address, TwoWire *wire,
 }
 
 void Adafruit_ICM20649::scaleValues(void) {
-
   icm20649_gyro_range_t gyro_range = (icm20649_gyro_range_t)current_gyro_range;
   icm20649_accel_range_t accel_range =
       (icm20649_accel_range_t)current_accel_range;

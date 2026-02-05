@@ -38,10 +38,11 @@
  * history](https://github.com/adafruit/Adafruit_ICM20X/releases)
  */
 
-#include "Arduino.h"
+#include "Adafruit_ICM20X.h"
+
 #include <Wire.h>
 
-#include "Adafruit_ICM20X.h"
+#include "Arduino.h"
 
 /*!
  *    @brief  Instantiates a new ICM20X class!
@@ -74,7 +75,7 @@ Adafruit_ICM20X::~Adafruit_ICM20X(void) {
  * gets +1, the magnetometer +2, and the temperature sensor +3.
  *    @return True if initialization was successful, otherwise false.
  */
-bool Adafruit_ICM20X::begin_I2C(uint8_t i2c_address, TwoWire *wire,
+bool Adafruit_ICM20X::begin_I2C(uint8_t i2c_address, TwoWire* wire,
                                 int32_t sensor_id) {
   (void)i2c_address;
   (void)wire;
@@ -92,7 +93,7 @@ bool Adafruit_ICM20X::begin_I2C(uint8_t i2c_address, TwoWire *wire,
  * sensor +3.
  *    @return True if initialization was successful, otherwise false.
  */
-bool Adafruit_ICM20X::begin_SPI(uint8_t cs_pin, SPIClass *theSPI,
+bool Adafruit_ICM20X::begin_SPI(uint8_t cs_pin, SPIClass* theSPI,
                                 int32_t sensor_id) {
   i2c_dev = NULL;
 
@@ -235,8 +236,8 @@ bool Adafruit_ICM20X::_init(int32_t sensor_id) {
     @return True on successful read
 */
 /**************************************************************************/
-bool Adafruit_ICM20X::getEvent(sensors_event_t *accel, sensors_event_t *gyro,
-                               sensors_event_t *temp, sensors_event_t *mag) {
+bool Adafruit_ICM20X::getEvent(sensors_event_t* accel, sensors_event_t* gyro,
+                               sensors_event_t* temp, sensors_event_t* mag) {
   uint32_t t = millis();
   _read();
 
@@ -251,7 +252,7 @@ bool Adafruit_ICM20X::getEvent(sensors_event_t *accel, sensors_event_t *gyro,
   return true;
 }
 
-void Adafruit_ICM20X::fillAccelEvent(sensors_event_t *accel,
+void Adafruit_ICM20X::fillAccelEvent(sensors_event_t* accel,
                                      uint32_t timestamp) {
   memset(accel, 0, sizeof(sensors_event_t));
   accel->version = 1;
@@ -264,7 +265,7 @@ void Adafruit_ICM20X::fillAccelEvent(sensors_event_t *accel,
   accel->acceleration.z = accZ * SENSORS_GRAVITY_EARTH;
 }
 
-void Adafruit_ICM20X::fillGyroEvent(sensors_event_t *gyro, uint32_t timestamp) {
+void Adafruit_ICM20X::fillGyroEvent(sensors_event_t* gyro, uint32_t timestamp) {
   memset(gyro, 0, sizeof(sensors_event_t));
   gyro->version = 1;
   gyro->sensor_id = _sensorid_gyro;
@@ -275,7 +276,7 @@ void Adafruit_ICM20X::fillGyroEvent(sensors_event_t *gyro, uint32_t timestamp) {
   gyro->gyro.z = gyroZ * SENSORS_DPS_TO_RADS;
 }
 
-void Adafruit_ICM20X::fillMagEvent(sensors_event_t *mag, uint32_t timestamp) {
+void Adafruit_ICM20X::fillMagEvent(sensors_event_t* mag, uint32_t timestamp) {
   memset(mag, 0, sizeof(sensors_event_t));
   mag->version = 1;
   mag->sensor_id = _sensorid_mag;
@@ -286,8 +287,7 @@ void Adafruit_ICM20X::fillMagEvent(sensors_event_t *mag, uint32_t timestamp) {
   mag->magnetic.z = magZ;
 }
 
-void Adafruit_ICM20X::fillTempEvent(sensors_event_t *temp, uint32_t timestamp) {
-
+void Adafruit_ICM20X::fillTempEvent(sensors_event_t* temp, uint32_t timestamp) {
   memset(temp, 0, sizeof(sensors_event_t));
   temp->version = sizeof(sensors_event_t);
   temp->sensor_id = _sensorid_temp;
@@ -301,7 +301,6 @@ void Adafruit_ICM20X::fillTempEvent(sensors_event_t *temp, uint32_t timestamp) {
  */
 /**************************************************************************/
 void Adafruit_ICM20X::_read(void) {
-
   _setBank(0);
 
   // reading 9 bytes of mag data to fetch the register that tells the mag we've
@@ -343,7 +342,7 @@ void Adafruit_ICM20X::scaleValues(void) {}
     sensor component
     @return Adafruit_Sensor pointer to accelerometer sensor
  */
-Adafruit_Sensor *Adafruit_ICM20X::getAccelerometerSensor(void) {
+Adafruit_Sensor* Adafruit_ICM20X::getAccelerometerSensor(void) {
   return accel_sensor;
 }
 
@@ -351,14 +350,16 @@ Adafruit_Sensor *Adafruit_ICM20X::getAccelerometerSensor(void) {
     @brief  Gets an Adafruit Unified Sensor object for the gyro sensor component
     @return Adafruit_Sensor pointer to gyro sensor
  */
-Adafruit_Sensor *Adafruit_ICM20X::getGyroSensor(void) { return gyro_sensor; }
+Adafruit_Sensor* Adafruit_ICM20X::getGyroSensor(void) {
+  return gyro_sensor;
+}
 
 /*!
     @brief  Gets an Adafruit Unified Sensor object for the magnetometer sensor
    component
     @return Adafruit_Sensor pointer to magnetometer sensor
  */
-Adafruit_Sensor *Adafruit_ICM20X::getMagnetometerSensor(void) {
+Adafruit_Sensor* Adafruit_ICM20X::getMagnetometerSensor(void) {
   return mag_sensor;
 }
 
@@ -366,7 +367,7 @@ Adafruit_Sensor *Adafruit_ICM20X::getMagnetometerSensor(void) {
     @brief  Gets an Adafruit Unified Sensor object for the temp sensor component
     @return Adafruit_Sensor pointer to temperature sensor
  */
-Adafruit_Sensor *Adafruit_ICM20X::getTemperatureSensor(void) {
+Adafruit_Sensor* Adafruit_ICM20X::getTemperatureSensor(void) {
   return temp_sensor;
 }
 /**************************************************************************/
@@ -376,7 +377,6 @@ Adafruit_Sensor *Adafruit_ICM20X::getTemperatureSensor(void) {
           The bank to set to active
 */
 void Adafruit_ICM20X::_setBank(uint8_t bank_number) {
-
   Adafruit_BusIO_Register reg_bank_sel = Adafruit_BusIO_Register(
       i2c_dev, spi_dev, ADDRBIT8_HIGH_TOREAD, ICM20X_B0_REG_BANK_SEL);
 
@@ -613,7 +613,6 @@ bool Adafruit_ICM20X::enableGyrolDLPF(bool enable,
  * active high
  */
 void Adafruit_ICM20X::setInt1ActiveLow(bool active_low) {
-
   _setBank(0);
 
   Adafruit_BusIO_Register int_pin_cfg = Adafruit_BusIO_Register(
@@ -635,7 +634,6 @@ void Adafruit_ICM20X::setInt1ActiveLow(bool active_low) {
  * active high
  */
 void Adafruit_ICM20X::setInt2ActiveLow(bool active_low) {
-
   _setBank(0);
 
   Adafruit_BusIO_Register int_enable_1 = Adafruit_BusIO_Register(
@@ -698,7 +696,6 @@ bool Adafruit_ICM20X::enableI2CMaster(bool enable_i2c_master) {
  * @return true: success false: failure
  */
 bool Adafruit_ICM20X::configureI2CMaster(void) {
-
   _setBank(3);
   Adafruit_BusIO_Register i2c_master_ctrl_reg = Adafruit_BusIO_Register(
       i2c_dev, spi_dev, ADDRBIT8_HIGH_TOREAD, ICM20X_B3_I2C_MST_CTRL);
@@ -717,7 +714,6 @@ bool Adafruit_ICM20X::configureI2CMaster(void) {
  */
 uint8_t Adafruit_ICM20X::readExternalRegister(uint8_t slv_addr,
                                               uint8_t reg_addr) {
-
   return auxillaryRegisterTransaction(true, slv_addr, reg_addr);
 }
 
@@ -734,7 +730,6 @@ uint8_t Adafruit_ICM20X::readExternalRegister(uint8_t slv_addr,
  */
 bool Adafruit_ICM20X::writeExternalRegister(uint8_t slv_addr, uint8_t reg_addr,
                                             uint8_t value) {
-
   return (bool)auxillaryRegisterTransaction(false, slv_addr, reg_addr, value);
 }
 
@@ -753,12 +748,11 @@ uint8_t Adafruit_ICM20X::auxillaryRegisterTransaction(bool read,
                                                       uint8_t slv_addr,
                                                       uint8_t reg_addr,
                                                       uint8_t value) {
-
   _setBank(3);
 
-  Adafruit_BusIO_Register *slv4_di_reg;
+  Adafruit_BusIO_Register* slv4_di_reg;
 
-  Adafruit_BusIO_Register *slv4_do_reg;
+  Adafruit_BusIO_Register* slv4_do_reg;
   Adafruit_BusIO_Register slv4_addr_reg = Adafruit_BusIO_Register(
       i2c_dev, spi_dev, ADDRBIT8_HIGH_TOREAD, ICM20X_B3_I2C_SLV4_ADDR);
 
@@ -780,7 +774,6 @@ uint8_t Adafruit_ICM20X::auxillaryRegisterTransaction(bool read,
     slv4_di_reg = new Adafruit_BusIO_Register(
         i2c_dev, spi_dev, ADDRBIT8_HIGH_TOREAD, ICM20X_B3_I2C_SLV4_DI);
   } else {
-
     slv4_do_reg = new Adafruit_BusIO_Register(
         i2c_dev, spi_dev, ADDRBIT8_HIGH_TOREAD, ICM20X_B3_I2C_SLV4_DO);
 
@@ -822,7 +815,6 @@ uint8_t Adafruit_ICM20X::auxillaryRegisterTransaction(bool read,
  *
  */
 void Adafruit_ICM20X::resetI2CMaster(void) {
-
   _setBank(0);
   Adafruit_BusIO_Register user_ctrl = Adafruit_BusIO_Register(
       i2c_dev, spi_dev, ADDRBIT8_HIGH_TOREAD, ICM20X_B0_USER_CTRL);
@@ -842,7 +834,7 @@ void Adafruit_ICM20X::resetI2CMaster(void) {
     @brief  Gets the sensor_t data for the ICM20X's accelerometer
 */
 /**************************************************************************/
-void Adafruit_ICM20X_Accelerometer::getSensor(sensor_t *sensor) {
+void Adafruit_ICM20X_Accelerometer::getSensor(sensor_t* sensor) {
   /* Clear the sensor_t object */
   memset(sensor, 0, sizeof(sensor_t));
 
@@ -866,7 +858,7 @@ void Adafruit_ICM20X_Accelerometer::getSensor(sensor_t *sensor) {
     @returns True
 */
 /**************************************************************************/
-bool Adafruit_ICM20X_Accelerometer::getEvent(sensors_event_t *event) {
+bool Adafruit_ICM20X_Accelerometer::getEvent(sensors_event_t* event) {
   _theICM20X->_read();
   _theICM20X->fillAccelEvent(event, millis());
 
@@ -878,7 +870,7 @@ bool Adafruit_ICM20X_Accelerometer::getEvent(sensors_event_t *event) {
     @brief  Gets the sensor_t data for the ICM20X's gyroscope sensor
 */
 /**************************************************************************/
-void Adafruit_ICM20X_Gyro::getSensor(sensor_t *sensor) {
+void Adafruit_ICM20X_Gyro::getSensor(sensor_t* sensor) {
   /* Clear the sensor_t object */
   memset(sensor, 0, sizeof(sensor_t));
 
@@ -901,7 +893,7 @@ void Adafruit_ICM20X_Gyro::getSensor(sensor_t *sensor) {
     @returns True
 */
 /**************************************************************************/
-bool Adafruit_ICM20X_Gyro::getEvent(sensors_event_t *event) {
+bool Adafruit_ICM20X_Gyro::getEvent(sensors_event_t* event) {
   _theICM20X->_read();
   _theICM20X->fillGyroEvent(event, millis());
 
@@ -913,7 +905,7 @@ bool Adafruit_ICM20X_Gyro::getEvent(sensors_event_t *event) {
     @brief  Gets the sensor_t data for the ICM20X's magnetometer sensor
 */
 /**************************************************************************/
-void Adafruit_ICM20X_Magnetometer::getSensor(sensor_t *sensor) {
+void Adafruit_ICM20X_Magnetometer::getSensor(sensor_t* sensor) {
   /* Clear the sensor_t object */
   memset(sensor, 0, sizeof(sensor_t));
 
@@ -936,7 +928,7 @@ void Adafruit_ICM20X_Magnetometer::getSensor(sensor_t *sensor) {
     @returns True
 */
 /**************************************************************************/
-bool Adafruit_ICM20X_Magnetometer::getEvent(sensors_event_t *event) {
+bool Adafruit_ICM20X_Magnetometer::getEvent(sensors_event_t* event) {
   _theICM20X->_read();
   _theICM20X->fillMagEvent(event, millis());
 
@@ -948,7 +940,7 @@ bool Adafruit_ICM20X_Magnetometer::getEvent(sensors_event_t *event) {
     @brief  Gets the sensor_t data for the ICM20X's tenperature
 */
 /**************************************************************************/
-void Adafruit_ICM20X_Temp::getSensor(sensor_t *sensor) {
+void Adafruit_ICM20X_Temp::getSensor(sensor_t* sensor) {
   /* Clear the sensor_t object */
   memset(sensor, 0, sizeof(sensor_t));
 
@@ -971,7 +963,7 @@ void Adafruit_ICM20X_Temp::getSensor(sensor_t *sensor) {
     @returns True
 */
 /**************************************************************************/
-bool Adafruit_ICM20X_Temp::getEvent(sensors_event_t *event) {
+bool Adafruit_ICM20X_Temp::getEvent(sensors_event_t* event) {
   _theICM20X->_read();
   _theICM20X->fillTempEvent(event, millis());
 

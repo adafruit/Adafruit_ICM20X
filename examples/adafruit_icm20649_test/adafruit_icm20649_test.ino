@@ -1,7 +1,7 @@
 // Basic demo for accelerometer readings from Adafruit ICM20649
 
-#include <Adafruit_ICM20X.h>
 #include <Adafruit_ICM20649.h>
+#include <Adafruit_ICM20X.h>
 #include <Adafruit_Sensor.h>
 #include <Wire.h>
 
@@ -35,35 +35,35 @@ void setup(void) {
   // icm.setAccelRange(ICM20649_ACCEL_RANGE_4_G);
   Serial.print("Accelerometer range set to: ");
   switch (icm.getAccelRange()) {
-  case ICM20649_ACCEL_RANGE_4_G:
-    Serial.println("+-4G");
-    break;
-  case ICM20649_ACCEL_RANGE_8_G:
-    Serial.println("+-8G");
-    break;
-  case ICM20649_ACCEL_RANGE_16_G:
-    Serial.println("+-16G");
-    break;
-  case ICM20649_ACCEL_RANGE_30_G:
-    Serial.println("+-30G");
-    break;
+    case ICM20649_ACCEL_RANGE_4_G:
+      Serial.println("+-4G");
+      break;
+    case ICM20649_ACCEL_RANGE_8_G:
+      Serial.println("+-8G");
+      break;
+    case ICM20649_ACCEL_RANGE_16_G:
+      Serial.println("+-16G");
+      break;
+    case ICM20649_ACCEL_RANGE_30_G:
+      Serial.println("+-30G");
+      break;
   }
 
   // icm.setGyroRange(ICM20649_GYRO_RANGE_500_DPS);
   Serial.print("Gyro range set to: ");
   switch (icm.getGyroRange()) {
-  case ICM20649_GYRO_RANGE_500_DPS:
-    Serial.println("500 degrees/s");
-    break;
-  case ICM20649_GYRO_RANGE_1000_DPS:
-    Serial.println("1000 degrees/s");
-    break;
-  case ICM20649_GYRO_RANGE_2000_DPS:
-    Serial.println("2000 degrees/s");
-    break;
-  case ICM20649_GYRO_RANGE_4000_DPS:
-    Serial.println("4000 degrees/s");
-    break;
+    case ICM20649_GYRO_RANGE_500_DPS:
+      Serial.println("500 degrees/s");
+      break;
+    case ICM20649_GYRO_RANGE_1000_DPS:
+      Serial.println("1000 degrees/s");
+      break;
+    case ICM20649_GYRO_RANGE_2000_DPS:
+      Serial.println("2000 degrees/s");
+      break;
+    case ICM20649_GYRO_RANGE_4000_DPS:
+      Serial.println("4000 degrees/s");
+      break;
   }
 
   //  icm.setAccelRateDivisor(4095);
@@ -87,7 +87,6 @@ void setup(void) {
 }
 
 void loop() {
-
   //  /* Get a new normalized sensor event */
   sensors_event_t accel;
   sensors_event_t gyro;
