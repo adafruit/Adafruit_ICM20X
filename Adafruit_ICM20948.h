@@ -76,7 +76,7 @@ typedef enum {
 class Adafruit_ICM20948 : public Adafruit_ICM20X {
 public:
   Adafruit_ICM20948();
-  ~Adafruit_ICM20948(){};
+  ~Adafruit_ICM20948() {};
   bool begin_I2C(uint8_t i2c_addr = ICM20948_I2CADDR_DEFAULT,
                  TwoWire *wire = &Wire, int32_t sensor_id = 0);
 
