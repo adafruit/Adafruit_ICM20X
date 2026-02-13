@@ -1,7 +1,7 @@
 // Basic demo for accelerometer readings from Adafruit ICM20948
 
-#include <Adafruit_ICM20X.h>
 #include <Adafruit_ICM20948.h>
+#include <Adafruit_ICM20X.h>
 #include <Adafruit_Sensor.h>
 #include <Wire.h>
 
@@ -108,7 +108,6 @@ void setup(void) {
     break;
   }
   Serial.println();
-
 }
 
 void loop() {
