@@ -12,12 +12,12 @@ the most apparent when using the Serial Plotter. */
 #include <Adafruit_Sensor.h>
 #include <Wire.h>
 
-#include <Adafruit_ICM20X.h>
 #include <Adafruit_ICM20948.h>
+#include <Adafruit_ICM20X.h>
 Adafruit_ICM20948 icm;
 
 // uncomment to use the ICM20649
-//#include <Adafruit_ICM20649.h>
+// #include <Adafruit_ICM20649.h>
 // Adafruit_ICM20649 icm
 
 Adafruit_Sensor *accel;
@@ -64,11 +64,12 @@ void loop() {
   accel->getEvent(&a);
 
   Serial.print(a.acceleration.x);
-  Serial.print(","); Serial.print(a.acceleration.y);
-  Serial.print(","); Serial.print(a.acceleration.z);
+  Serial.print(",");
+  Serial.print(a.acceleration.y);
+  Serial.print(",");
+  Serial.print(a.acceleration.z);
 
   Serial.println();
 
-  delayMicroseconds((float)10/1000);
-
+  delayMicroseconds((float)10 / 1000);
 }

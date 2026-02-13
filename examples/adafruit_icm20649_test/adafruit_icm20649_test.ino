@@ -1,7 +1,7 @@
 // Basic demo for accelerometer readings from Adafruit ICM20649
 
-#include <Adafruit_ICM20X.h>
 #include <Adafruit_ICM20649.h>
+#include <Adafruit_ICM20X.h>
 #include <Adafruit_Sensor.h>
 #include <Wire.h>
 

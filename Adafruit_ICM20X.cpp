@@ -785,19 +785,19 @@ uint8_t Adafruit_ICM20X::auxillaryRegisterTransaction(bool read,
         i2c_dev, spi_dev, ADDRBIT8_HIGH_TOREAD, ICM20X_B3_I2C_SLV4_DO);
 
     if (!slv4_do_reg->write(value)) {
-      return (uint8_t) false;
+      return (uint8_t)false;
     }
   }
 
   if (!slv4_addr_reg.write(slv_addr)) {
-    return (uint8_t) false;
+    return (uint8_t)false;
   }
   if (!slv4_reg_reg.write(reg_addr)) {
-    return (uint8_t) false;
+    return (uint8_t)false;
   }
 
   if (!slv4_ctrl_reg.write(0x80)) {
-    return (uint8_t) false;
+    return (uint8_t)false;
   }
 
   _setBank(0);
@@ -806,14 +806,14 @@ uint8_t Adafruit_ICM20X::auxillaryRegisterTransaction(bool read,
   while (slave_finished_bit.read() != true) {
     tries++;
     if (tries >= NUM_FINISHED_CHECKS) {
-      return (uint8_t) false;
+      return (uint8_t)false;
     }
   }
   if (read) {
     _setBank(3);
     return slv4_di_reg->read();
   }
-  return (uint8_t) true;
+  return (uint8_t)true;
 }
 
 /**************************************************************************/
